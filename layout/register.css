@@ -1,0 +1,99 @@
+body {
+    background: linear-gradient(135deg, rgb(0, 0, 0) 0%, rgb(13, 60, 142) 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-container {
+    background: #ffffff;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 40px 32px 28px 32px;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 600;
+    font-size: 2.2em;
+}
+
+.form-group {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* label & input rata kiri */
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #000000;
+    font-size: 1.2em;
+    text-align: left;   /* label rata kiri */
+    width: auto;        /* mengikuti panjang teks */
+    margin-left: 12px;  /* sedikit jarak dari border input */
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #0029ce;
+    border-radius: 6px;
+    font-size: 1.2em;
+    transition: border 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #4078c0;
+    outline: none;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 95%;
+    min-width: 350px;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto 0 0; /* input rata kiri */
+}
+
+.register-btn {
+    width: 100%;
+    padding: 16px;
+    background: #0029ce;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.register-btn:hover {
+    background: #305a91;
+}
+
+.login-link {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    color: #4078c0;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}

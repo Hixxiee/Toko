@@ -1,0 +1,104 @@
+body {
+    background: linear-gradient(135deg, rgb(0, 0, 0) 0%, rgb(13, 60, 142) 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: #ffffff;
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px 36px 32px 36px;
+    border-radius: 14px;
+    box-shadow: 0 6px 32px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #233;
+    font-weight: 700;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #0029ce;
+    font-size: 1.15em;
+    text-align: left;
+    width: auto;
+    margin-left: 6px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 98%;
+    min-width: 320px;
+    max-width: 100%;
+    padding: 16px 18px;
+    border: 1.5px solid #0029ce;
+    border-radius: 8px;
+    font-size: 1.18em;
+    display: block;
+    margin: 0 auto 0 0;
+    transition: border 0.2s, box-shadow 0.2s;
+    background: #f7f9fc;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #4078c0;
+    outline: none;
+    box-shadow: 0 0 0 2px #c7d7f7;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    background: #0029ce;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.18em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,41,206,0.08);
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #305a91;
+    box-shadow: 0 4px 16px rgba(0,41,206,0.15);
+}
+
+.error {
+    color: #d32f2f;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 1.08em;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}

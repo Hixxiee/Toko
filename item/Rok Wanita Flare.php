@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detail Pakaian - E-Commerce</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .image-section {
+      flex: 1 1 400px;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      border-right: 1px solid #eee;
+      position: relative;
+    }
+
+    .image-section img {
+      max-width: 100%;
+      border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .image-section img:hover {
+      transform: scale(1.05);
+    }
+
+    .info-section {
+      flex: 1 1 400px;
+      padding: 30px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-size: 2em;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .product-short-desc {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .price {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #e63946;
+      margin-bottom: 25px;
+    }
+
+    .section-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85em;
+      margin-bottom: 8px;
+      color: #666;
+      letter-spacing: 0.05em;
+    }
+
+    .sizes, .colors {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 2px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      color: #555;
+      transition: all 0.3s ease;
+      min-width: 48px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .size-btn:hover {
+      border-color: #e63946;
+      color: #e63946;
+    }
+
+    .size-btn.selected {
+      border-color: #e63946;
+      background: #ffe6e6;
+      color: #e63946;
+    }
+
+    .color-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .color-circle:hover {
+      border-color: #e63946;
+    }
+
+    .color-circle.selected {
+      border-color: #e63946;
+      box-shadow: 0 0 8px rgba(230,57,70,0.7);
+    }
+
+    .color-circle[data-color="black"] { background-color: #1a1a1a;}
+    .color-circle[data-color="white"] { background-color: #fcfcfc; border: 2px solid #ccc;}
+    .color-circle[data-color="red"] { background-color: #e63946;}
+    .color-circle[data-color="blue"] { background-color: #457b9d;}
+    .color-circle[data-color="green"] { background-color: #2a9d8f;}
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .qty-btn {
+      font-size: 1.3em;
+      border: 2px solid #ddd;
+      background: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #555;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .qty-btn:hover {
+      border-color: #e63946;
+      color: #e63946;
+    }
+
+    .qty-display {
+      min-width: 40px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1em;
+    }
+
+    .add-to-cart-btn {
+      background: #e63946;
+      color: #fff;
+      border: none;
+      padding: 15px 0;
+      font-weight: 700;
+      font-size: 1.2em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    .add-to-cart-btn:hover {
+      background: #d62828;
+    }
+
+    .product-desc {
+      background: #fafafa;
+      padding: 20px 30px;
+      border-radius: 0 0 8px 8px;
+      color: #444;
+      font-size: 1rem;
+      line-height: 1.4;
+      border-top: 1px solid #eee;
+      margin-top: 20px;
+    }
+
+    .spec-list {
+      margin-top: 12px;
+      list-style-type: disc;
+      padding-left: 20px;
+      color: #555;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .container {
+        flex-direction: column;
+        padding: 0;
+      }
+
+      .image-section, .info-section {
+        flex: 1 1 100%;
+        padding: 20px;
+        border-right: none;
+      }
+
+      .image-section {
+        border-bottom: 1px solid #eee;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Detail produk pakaian">
+    <section class="image-section">
+      <img src="https://storage.googleapis.com/a1aa/image/de176b1c-ccba-4706-7b42-b6e87ebd23cd.jpg" />
+    </section>
+    <section class="info-section">
+      <div>
+        <h1 class="product-title" id="product-title">Rok Wanita Flare</h1>
+        <p class="product-short-desc" id="product-short-desc">
+         Rok Flare Wanita – Tampil Anggun dan Feminin
+        </p>
+        <div class="price" id="product-price">Rp 180.000,-</div>
+
+        <div>
+          <div class="section-label">Ukuran</div>
+          <div class="sizes" role="list" aria-label="Pilih ukuran kaos">
+            <button class="size-btn" type="button" role="listitem" aria-pressed="false" data-size="S">S</button>
+            <button class="size-btn" type="button" role="listitem" aria-pressed="false" data-size="M">M</button>
+            <button class="size-btn" type="button" role="listitem" aria-pressed="false" data-size="L">L</button>
+            <button class="size-btn" type="button" role="listitem" aria-pressed="false" data-size="XL">XL</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Warna</div>
+          <div class="colors" role="list" aria-label="Pilih warna kaos">
+            <button class="color-circle" type="button" role="listitem" aria-pressed="false" data-color="blue" aria-label="Warna biru"></button>
+            </div>
+        </div>
+
+        <div>
+          <div class="section-label">Jumlah</div>
+          <div class="quantity" aria-label="Pilih jumlah kaos">
+            <button class="qty-btn" type="button" aria-label="Kurangi jumlah" id="qty-decrease">−</button>
+            <div class="qty-display" id="qty-display" aria-live="polite" aria-atomic="true">1</div>
+            <button class="qty-btn" type="button" aria-label="Tambah jumlah" id="qty-increase">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="add-to-cart-btn" type="button" id="add-to-cart" aria-label="Tambah ke keranjang">Tambah ke Keranjang</button>
+
+      <div class="product-desc" aria-label="Deskripsi lengkap produk">
+        <h2>Deskripsi Produk</h2>
+        <p>Gaya kasual, formal ringan, outfit kerja, kencan, atau acara keluarga</p>
+        <h3>Spesifikasi:</h3>
+        <ul class="spec-list">
+          <li>Twill Soft Polyester (65%) – Kain yang kuat, jatuh indah, dan tidak mudah kusut.
+
+Rayon Viscose (35%) – Memberi efek lembut dan ringan, nyaman saat dipakai di berbagai cuaca</li>
+          <li>Ukuran: S, M, L, XL</li>
+          <li>Cara Mencuci dan Perawatan:
+
+Cuci dengan tangan atau mesin cuci mode lembut (delicate).
+
+Gunakan air dingin dan deterjen ringan.
+
+Jangan gunakan pemutih.
+
+Jemur di tempat teduh, hindari pengering mesin.
+
+Setrika dengan suhu rendah jika diperlukan (setrika bagian dalam).</li>
+          <li>Garansi kualitas 30 hari</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Handle selection states for size buttons
+    const sizeButtons = document.querySelectorAll('.size-btn');
+    sizeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sizeButtons.forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    // Handle selection states for color buttons
+    const colorButtons = document.querySelectorAll('.color-circle');
+    colorButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorButtons.forEach(b => {
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+
+        // Update product image depending on color
+        const color = btn.getAttribute('data-color');
+        const img = document.getElementById('product-image');
+
+        // Simple mapping for demo (Unsplash images for different colors)
+        const images = {
+          white: 'https://storage.googleapis.com/a1aa/image/de176b1c-ccba-4706-7b42-b6e87ebd23cd.jpg',
+          };
+
+        img.src = images[color] || images.black;
+        img.alt = `Celana Jeans Warna ${color.charAt(0).toUpperCase() + color.slice(1)}`;
+      });
+    });
+
+    // Quantity selection handlers
+    const qtyDecrease = document.getElementById('qty-decrease');
+    const qtyIncrease = document.getElementById('qty-increase');
+    const qtyDisplay = document.getElementById('qty-display');
+
+    let quantity = 1;
+
+    qtyDecrease.addEventListener('click', () => {
+      if(quantity > 1) {
+        quantity--;
+        qtyDisplay.textContent = quantity;
+      }
+    });
+
+    qtyIncrease.addEventListener('click', () => {
+      quantity++;
+      qtyDisplay.textContent = quantity;
+    });
+
+    // Add to cart button interaction
+    const addToCartBtn = document.getElementById('add-to-cart');
+    addToCartBtn.addEventListener('click', () => {
+      const selectedSize = [...sizeButtons].find(b => b.classList.contains('selected'));
+      const selectedColor = [...colorButtons].find(b => b.classList.contains('selected'));
+
+      if (!selectedSize) {
+        alert('Mohon pilih ukuran terlebih dahulu.');
+        return;
+      }
+
+      if (!selectedColor) {
+        alert('Mohon pilih warna terlebih dahulu.');
+        return;
+      }
+
+      alert(`Produk ditambahkan ke keranjang:
+Produk: ${document.getElementById('product-title').textContent}
+Ukuran: ${selectedSize.getAttribute('data-size')}
+Warna: ${selectedColor.getAttribute('data-color')}
+Jumlah: ${quantity}
+
+Terima kasih telah berbelanja dengan kami!`);
+    });
+
+    // Set default selections (e.g. first size and first color)
+    window.addEventListener('load', () => {
+      if(sizeButtons.length > 0) {
+        sizeButtons[0].click();
+      }
+      if(colorButtons.length > 0) {
+        colorButtons[0].click();
+      }
+    });
+  </script>
+</body>
+</html>
+
